@@ -6,4 +6,10 @@
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "oxc.typeAware": true,
   "oxc.enable": true,
+  "files.associations": {
+    "*.css": "tailwindcss",
+  },
+  "editor.quickSuggestions": {
+    "strings": "on",
+  },
 }
