@@ -10,5 +10,6 @@ export default defineConfig({
   arrowParens: 'always',
   vueIndentScriptAndStyle: true,
   sortPackageJson: true,
+  sortTailwindcss: {},
   ignorePatterns: ['node_modules', '.nuxt', '.output', 'dist'],
 })

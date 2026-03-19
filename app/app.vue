@@ -1,5 +1,13 @@
+<script setup lang="ts">
+  useHead({
+    htmlAttrs: { lang: 'en' },
+    titleTemplate: '%s — Jeet Gangwar',
+  })
+</script>
+
 <template>
   <div>
-    <h1>Hello Jeet 👋</h1>
+    <NuxtRouteAnnouncer />
+    <NuxtPage />
   </div>
 </template>
