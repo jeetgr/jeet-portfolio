@@ -37,3 +37,11 @@ pre,
 kbd {
   font-family: var(--font-mono);
 }
+
+.section-divider {
+  border-top: 1px solid theme(--color-zinc-200);
+}
+
+.dark .section-divider {
+  border-top: 1px solid theme(--color-zinc-800);
+}

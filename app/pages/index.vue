@@ -11,5 +11,7 @@
 <template>
   <div>
     <HeroSection />
+    <ProjectsSection />
+    <SkillsSection />
   </div>
 </template>
