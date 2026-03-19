@@ -6,7 +6,13 @@ export default defineNuxtConfig({
   future: {
     compatibilityVersion: 4,
   },
-  modules: ['@nuxt/fonts'],
+  modules: ['@nuxt/fonts', '@nuxtjs/color-mode'],
+  colorMode: {
+    classSuffix: '', // makes it .dark not .dark-mode
+    preference: 'system', // respects OS preference by default
+    fallback: 'dark', // fallback if system preference unknown
+  },
+
   fonts: {
     families: [
       {
