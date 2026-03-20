@@ -26,9 +26,9 @@
       <div class="flex h-16 items-center border-b border-zinc-800 px-6">
         <NuxtLink
           to="/"
-          class="font-heading hover:text-brand font-semibold text-white transition-colors"
+          class="hover:text-brand dark:hover:text-brand font-mono text-sm font-medium text-zinc-900 transition-colors dark:text-white"
         >
-          @jeetgr
+          <span class="text-brand">@</span>jeetgr
         </NuxtLink>
         <span
           class="bg-brand/20 text-brand ml-2 rounded px-1.5 py-0.5 text-xs font-medium"

@@ -20,12 +20,12 @@
     class="fixed inset-x-0 top-0 z-50 border-b border-zinc-200 bg-white/80 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/80"
   >
     <nav class="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-      <!-- Logo / Name -->
+      <!-- Logo -->
       <NuxtLink
         to="/"
-        class="hover:text-brand dark:hover:text-brand font-mono text-lg font-semibold text-zinc-900 transition-colors dark:text-white"
+        class="hover:text-brand dark:hover:text-brand font-mono text-sm font-medium text-zinc-900 transition-colors dark:text-white"
       >
-        @jeetgr
+        <span class="text-brand">@</span>jeetgr
       </NuxtLink>
 
       <!-- Desktop links -->
