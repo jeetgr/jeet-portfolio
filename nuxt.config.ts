@@ -80,6 +80,7 @@ export default defineNuxtConfig({
   },
   sitemap: {
     zeroRuntime: true,
+    exclude: ['/admin', '/admin/**'],
   },
 
   // CSS
@@ -103,6 +104,7 @@ export default defineNuxtConfig({
   // Performance
   nitro: {
     compressPublicAssets: true,
+    preset: 'bun',
   },
 
   experimental: {
