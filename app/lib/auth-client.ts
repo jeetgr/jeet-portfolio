@@ -1,4 +1,4 @@
-import { createAuthClient } from 'better-auth/client'
+import { createAuthClient } from 'better-auth/vue'
 import { adminClient, inferAdditionalFields } from 'better-auth/client/plugins'
 import type { Auth } from '~~/server/utils/auth'
 
