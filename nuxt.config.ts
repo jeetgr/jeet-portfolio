@@ -7,7 +7,24 @@ export default defineNuxtConfig({
     compatibilityVersion: 4,
   },
 
-  modules: ['@nuxt/fonts', '@nuxtjs/color-mode', '@vueuse/motion/nuxt', '@nuxtjs/sitemap'],
+  modules: [
+    '@nuxt/fonts',
+    '@nuxtjs/color-mode',
+    '@vueuse/motion/nuxt',
+    '@nuxtjs/sitemap',
+    '@vee-validate/nuxt',
+  ],
+
+  // Vee Validate
+  veeValidate: {
+    autoImports: true,
+    componentNames: {
+      Form: 'VeeForm',
+      Field: 'VeeField',
+      FieldArray: 'VeeFieldArray',
+      ErrorMessage: 'VeeErrorMessage',
+    },
+  },
 
   // Fonts
   fonts: {
@@ -70,6 +87,16 @@ export default defineNuxtConfig({
 
   // Vite
   vite: {
+    optimizeDeps: {
+      include: [
+        '@orpc/client',
+        '@orpc/client/fetch',
+        '@vee-validate/valibot',
+        'valibot',
+        '@vue/devtools-core',
+        '@vue/devtools-kit',
+      ],
+    },
     plugins: [tailwindcss()],
   },
 

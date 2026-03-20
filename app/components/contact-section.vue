@@ -1,5 +1,17 @@
 <script setup lang="ts">
-  const { form, status, errorMessage, isValid, submit } = useContactForm()
+  const {
+    name,
+    nameAttrs,
+    email,
+    emailAttrs,
+    message,
+    messageAttrs,
+    errors,
+    status,
+    errorMessage,
+    isSubmitting,
+    submit,
+  } = useContactForm()
 
   const socials = [
     {
@@ -24,7 +36,7 @@
   <section id="contact" class="section-divider py-24">
     <div class="mx-auto max-w-5xl px-6">
       <!-- Section header -->
-      <div class="mb-16">
+      <div v-motion-fade-up :duration="600" class="mb-16">
         <span class="text-brand text-sm font-medium tracking-widest uppercase"> Contact </span>
         <h2 class="mt-2 text-3xl font-bold text-zinc-900 sm:text-4xl dark:text-white">
           Let's Work Together
@@ -62,112 +74,138 @@
 
         <!-- Right — form -->
         <div v-motion-fade-right :duration="600" class="space-y-4">
-          <!-- Success state -->
-          <Transition
-            enter-active-class="transition duration-300 ease-out"
-            enter-from-class="opacity-0 translate-y-2"
-            enter-to-class="opacity-100 translate-y-0"
-          >
+          <form class="space-y-4" @submit="submit">
+            <!-- Success state -->
+            <Transition
+              enter-active-class="transition duration-300 ease-out"
+              enter-from-class="opacity-0 translate-y-2"
+              enter-to-class="opacity-100 translate-y-0"
+            >
+              <div
+                v-if="status === 'success'"
+                class="rounded-lg border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-700 dark:border-green-800 dark:bg-green-950 dark:text-green-400"
+              >
+                ✅ Message sent! I'll get back to you soon.
+              </div>
+            </Transition>
+
+            <!-- Error state -->
             <div
-              v-if="status === 'success'"
-              class="rounded-lg border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-700 dark:border-green-800 dark:bg-green-950 dark:text-green-400"
+              v-if="status === 'error'"
+              class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-400"
             >
-              ✅ Message sent! I'll get back to you soon.
+              {{ errorMessage }}
             </div>
-          </Transition>
 
-          <!-- Error state -->
-          <div
-            v-if="status === 'error'"
-            class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-400"
-          >
-            {{ errorMessage }}
-          </div>
-
-          <!-- Name -->
-          <div>
-            <label
-              for="name"
-              class="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300"
-            >
-              Name
-            </label>
-            <input
-              id="name"
-              v-model="form.name"
-              type="text"
-              placeholder="Your name"
-              :disabled="status === 'loading'"
-              class="focus:ring-brand/50 focus:border-brand w-full rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-zinc-900 placeholder-zinc-400 transition focus:ring-2 focus:outline-none disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600"
-            />
-          </div>
-
-          <!-- Email -->
-          <div>
-            <label
-              for="email"
-              class="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300"
-            >
-              Email
-            </label>
-            <input
-              id="email"
-              v-model="form.email"
-              type="email"
-              placeholder="your@email.com"
-              :disabled="status === 'loading'"
-              class="focus:ring-brand/50 focus:border-brand w-full rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-zinc-900 placeholder-zinc-400 transition focus:ring-2 focus:outline-none disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600"
-            />
-          </div>
-
-          <!-- Message -->
-          <div>
-            <label
-              for="message"
-              class="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300"
-            >
-              Message
-            </label>
-            <textarea
-              id="message"
-              v-model="form.message"
-              rows="5"
-              placeholder="Tell me about your project..."
-              :disabled="status === 'loading'"
-              class="focus:ring-brand/50 focus:border-brand w-full resize-none rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-zinc-900 placeholder-zinc-400 transition focus:ring-2 focus:outline-none disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600"
-            />
-          </div>
-
-          <!-- Submit -->
-          <button
-            type="button"
-            :disabled="!isValid || status === 'loading'"
-            class="bg-brand hover:bg-brand-dark flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3 font-medium text-white transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50"
-            @click="submit"
-          >
-            <svg
-              v-if="status === 'loading'"
-              class="size-4 animate-spin"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4"
+            <!-- Name -->
+            <div>
+              <label
+                for="name"
+                class="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+              >
+                Name
+              </label>
+              <input
+                id="name"
+                v-model="name"
+                v-bind="nameAttrs"
+                type="text"
+                placeholder="Your name"
+                :disabled="isSubmitting"
+                :class="[
+                  'focus:ring-brand/50 focus:border-brand w-full rounded-lg border bg-white px-4 py-2.5 text-zinc-900 placeholder-zinc-400 transition focus:ring-2 focus:outline-none disabled:opacity-50 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600',
+                  errors.name
+                    ? 'border-red-400 dark:border-red-600'
+                    : 'border-zinc-200 dark:border-zinc-800',
+                ]"
               />
-              <path
-                class="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+              <!-- VeeValidate error -->
+              <VeeErrorMessage name="name" class="mt-1.5 text-xs text-red-500 dark:text-red-400" />
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label
+                for="email"
+                class="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+              >
+                Email
+              </label>
+              <input
+                id="email"
+                v-model="email"
+                v-bind="emailAttrs"
+                type="email"
+                placeholder="your@email.com"
+                :disabled="isSubmitting"
+                :class="[
+                  'focus:ring-brand/50 focus:border-brand w-full rounded-lg border bg-white px-4 py-2.5 text-zinc-900 placeholder-zinc-400 transition focus:ring-2 focus:outline-none disabled:opacity-50 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600',
+                  errors.email
+                    ? 'border-red-400 dark:border-red-600'
+                    : 'border-zinc-200 dark:border-zinc-800',
+                ]"
               />
-            </svg>
-            {{ status === 'loading' ? 'Sending...' : 'Send Message' }}
-          </button>
+              <VeeErrorMessage name="email" class="mt-1.5 text-xs text-red-500 dark:text-red-400" />
+            </div>
+
+            <!-- Message -->
+            <div>
+              <label
+                for="message"
+                class="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+              >
+                Message
+              </label>
+              <textarea
+                id="message"
+                v-model="message"
+                v-bind="messageAttrs"
+                rows="5"
+                placeholder="Tell me about your project..."
+                :disabled="isSubmitting"
+                :class="[
+                  'focus:ring-brand/50 focus:border-brand w-full resize-none rounded-lg border bg-white px-4 py-2.5 text-zinc-900 placeholder-zinc-400 transition focus:ring-2 focus:outline-none disabled:opacity-50 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-600',
+                  errors.message
+                    ? 'border-red-400 dark:border-red-600'
+                    : 'border-zinc-200 dark:border-zinc-800',
+                ]"
+              />
+              <VeeErrorMessage
+                name="message"
+                class="mt-1.5 text-xs text-red-500 dark:text-red-400"
+              />
+            </div>
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              :disabled="isSubmitting"
+              class="bg-brand hover:bg-brand-dark flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3 font-medium text-white transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <svg
+                v-if="isSubmitting"
+                class="size-4 animate-spin"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  class="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="4"
+                />
+                <path
+                  class="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                />
+              </svg>
+              {{ isSubmitting ? 'Sending...' : 'Send Message' }}
+            </button>
+          </form>
         </div>
       </div>
     </div>

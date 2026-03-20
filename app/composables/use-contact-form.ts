@@ -1,60 +1,62 @@
-export interface ContactForm {
-  name: string
-  email: string
-  message: string
-}
+import { ContactInputSchema } from '~~/server/schemas/contact'
 
 export type FormStatus = 'idle' | 'loading' | 'success' | 'error'
 
 export const useContactForm = () => {
-  const form = reactive<ContactForm>({
-    name: '',
-    email: '',
-    message: '',
+  const { $client } = useNuxtApp()
+
+  const validationSchema = toTypedSchema(ContactInputSchema)
+
+  const { handleSubmit, resetForm, isSubmitting, errors, defineField } = useForm({
+    validationSchema,
+    initialValues: {
+      name: '',
+      email: '',
+      message: '',
+    },
   })
+
+  const [name, nameAttrs] = defineField('name')
+  const [email, emailAttrs] = defineField('email')
+  const [message, messageAttrs] = defineField('message')
 
   const status = ref<FormStatus>('idle')
   const errorMessage = ref('')
 
-  const isValid = computed(() => {
-    return (
-      form.name.trim().length > 0 && form.email.includes('@') && form.message.trim().length > 10
-    )
-  })
-
-  const reset = () => {
-    form.name = ''
-    form.email = ''
-    form.message = ''
-    status.value = 'idle'
-    errorMessage.value = ''
-  }
-
-  const submit = async () => {
-    if (!isValid.value) return
-
+  const submit = handleSubmit(async (values) => {
     status.value = 'loading'
     errorMessage.value = ''
 
     try {
-      await $fetch('/api/contact', {
-        method: 'POST',
-        body: { ...form },
-      })
-      status.value = 'success'
-      setTimeout(reset, 4000)
+      const result = await $client.contact.submit(values)
+
+      if (result.success) {
+        status.value = 'success'
+        setTimeout(() => {
+          resetForm()
+          status.value = 'idle'
+        }, 4000)
+      }
     } catch {
       status.value = 'error'
       errorMessage.value = 'Something went wrong. Please try again.'
     }
-  }
+  })
 
   return {
-    form,
+    // field values
+    name,
+    nameAttrs,
+    email,
+    emailAttrs,
+    message,
+    messageAttrs,
+    // state
+    errors,
     status,
     errorMessage,
-    isValid,
+    isSubmitting,
+    // actions
     submit,
-    reset,
   }
 }
