@@ -2,8 +2,12 @@
   const { $client } = useNuxtApp()
 
 
-  const allProjects = await $client.portfolio.projects()
-  const featured = computed(() => allProjects.filter((p) => p.featured))
+  const { data: projects } = await useAsyncData('projects', () =>
+    $client.portfolio.projects(),
+  )
+  const featured = computed(
+    () => projects.value?.filter((p) => p.featured) ?? [],
+  )
 </script>
 
 <template>

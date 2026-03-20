@@ -2,10 +2,17 @@
   const { $client } = useNuxtApp()
 
 
-  const [experience, education] = await Promise.all([
-    $client.portfolio.experience(),
-    $client.portfolio.education(),
-  ])
+  const { data } = await useAsyncData('about', async () => {
+    const [experience, education] = await Promise.all([
+      $client.portfolio.experience(),
+      $client.portfolio.education(),
+    ])
+    return { experience, education }
+  })
+
+
+  const experience = computed(() => data.value?.experience ?? [])
+  const education = computed(() => data.value?.education ?? [])
 
 
   // keep static about info — this doesn't change often
