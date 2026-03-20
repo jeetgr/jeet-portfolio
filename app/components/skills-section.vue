@@ -1,5 +1,25 @@
 <script setup lang="ts">
-  import { skillCategories } from '~/data/skills'
+  const { $client } = useNuxtApp()
+
+
+  const allSkills = await $client.portfolio.skills()
+
+
+  // group by category — same structure as before
+  const skillCategories = computed(() => {
+    const grouped = allSkills.reduce(
+      (acc, skill) => {
+        if (!acc[skill.category]) {
+          acc[skill.category] = { title: skill.category, skills: [] }
+        }
+        acc[skill.category]?.skills.push(skill)
+        return acc
+      },
+      {} as Record<string, { title: string; skills: typeof allSkills }>,
+    )
+
+    return Object.values(grouped)
+  })
 </script>
 
 <template>

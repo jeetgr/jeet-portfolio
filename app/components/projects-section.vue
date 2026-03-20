@@ -1,7 +1,9 @@
 <script setup lang="ts">
-  import { projects } from '~/data/projects'
+  const { $client } = useNuxtApp()
 
-  const featured = computed(() => projects.filter((p) => p.featured))
+
+  const allProjects = await $client.portfolio.projects()
+  const featured = computed(() => allProjects.filter((p) => p.featured))
 </script>
 
 <template>

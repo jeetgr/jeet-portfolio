@@ -1,8 +1,8 @@
 <script setup lang="ts">
-  import type { Project } from '~/data/projects'
+  import type { Project } from '#server/db/schema'
 
   const { project } = defineProps<{
-    project: Project
+    project: Omit<Project, 'tags'> & { tags: string[] }
   }>()
 </script>
 

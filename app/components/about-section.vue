@@ -1,15 +1,38 @@
 <script setup lang="ts">
-  import { about } from '~/data/about'
+  const { $client } = useNuxtApp()
+
+
+  const [experience, education] = await Promise.all([
+    $client.portfolio.experience(),
+    $client.portfolio.education(),
+  ])
+
+
+  // keep static about info — this doesn't change often
+  const about = {
+    name: 'Jeet Gangwar',
+    role: 'Full Stack Developer',
+    location: 'Kashipur, Uttarakhand, India',
+    bio: [
+      "I'm a full-stack developer with 1.5+ years of professional experience building modern web applications. I care deeply about clean architecture, performance, and shipping things that actually work in production.",
+      "At Zanthium Technosoft, I've worked across the entire stack — from building real-time sync engines with Socket.io to managing Docker deployments on VPS infrastructure. I was promoted from PHP Backend Developer to Full Stack Developer after expanding ownership across the stack.",
+      "Currently pursuing my MCA at Graphic Era University. When I'm not coding, I'm exploring new tools, contributing to open source, or building side projects.",
+    ],
+    stats: [
+      { label: 'Years Experience', value: '1.5+' },
+      { label: 'Projects Shipped', value: '10+' },
+      { label: 'Technologies', value: '15+' },
+    ],
+  }
 </script>
 
 <template>
   <section id="about" class="section-divider py-24">
     <div class="mx-auto max-w-5xl px-6">
-      <!-- Section header -->
       <div v-motion-fade-up :duration="600" class="mb-16">
-        <span class="text-brand text-sm font-medium tracking-widest uppercase">
-          About
-        </span>
+        <span class="text-brand text-sm font-medium tracking-widest uppercase"
+          >About</span
+        >
         <h2
           class="mt-2 text-3xl font-bold text-zinc-900 sm:text-4xl dark:text-white"
         >
@@ -24,27 +47,22 @@
           :duration="600"
           class="flex flex-col items-center gap-8 lg:col-span-4 lg:items-start"
         >
-          <!-- Avatar -->
           <div class="relative">
             <div
               class="from-brand/20 to-brand/5 border-brand/20 flex size-40 items-center justify-center rounded-2xl border bg-linear-to-br"
             >
               <span class="font-heading text-brand text-5xl font-bold">JG</span>
             </div>
-            <!-- Online indicator -->
             <div
               class="absolute -right-2 -bottom-2 flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-2.5 py-1 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
             >
               <span class="size-2 animate-pulse rounded-full bg-green-500" />
-              <span
-                class="text-xs font-medium text-zinc-600 dark:text-zinc-400"
+              <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400"
+                >Available</span
               >
-                Available
-              </span>
             </div>
           </div>
 
-          <!-- Quick info -->
           <div class="w-full space-y-3">
             <div
               class="flex items-center gap-3 text-sm text-zinc-600 dark:text-zinc-400"
@@ -90,32 +108,8 @@
               </svg>
               {{ about.role }}
             </div>
-            <div
-              class="flex items-center gap-3 text-sm text-zinc-600 dark:text-zinc-400"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="text-brand size-4 shrink-0"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path d="M12 14l9-5-9-5-9 5 9 5z" />
-                <path
-                  d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
-                />
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"
-                />
-              </svg>
-              MCA — Graphic Era University
-            </div>
           </div>
 
-          <!-- Stats -->
           <div class="grid w-full grid-cols-3 gap-4 lg:grid-cols-1">
             <div
               v-for="stat in about.stats"
@@ -149,7 +143,7 @@
             </p>
           </div>
 
-          <!-- Experience -->
+          <!-- Experience — from DB -->
           <div>
             <h3
               class="mb-6 text-sm font-semibold tracking-widest text-zinc-500 uppercase dark:text-zinc-500"
@@ -158,11 +152,10 @@
             </h3>
             <div class="space-y-4">
               <div
-                v-for="exp in about.experience"
-                :key="exp.role + exp.period"
+                v-for="exp in experience"
+                :key="exp.id"
                 class="flex gap-4 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900"
               >
-                <!-- Icon -->
                 <div
                   class="bg-brand/10 border-brand/20 flex size-10 shrink-0 items-center justify-center rounded-lg border"
                 >
@@ -181,18 +174,16 @@
                     />
                   </svg>
                 </div>
-                <!-- Info -->
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-start justify-between gap-2">
                     <span
                       class="text-sm font-medium text-zinc-900 dark:text-white"
+                      >{{ exp.role }}</span
                     >
-                      {{ exp.role }}
-                    </span>
                     <span
                       class="shrink-0 text-xs text-zinc-500 dark:text-zinc-500"
                     >
-                      {{ exp.period }}
+                      {{ exp.startDate }} — {{ exp.endDate ?? 'Present' }}
                     </span>
                   </div>
                   <div class="mt-0.5 text-sm text-zinc-500 dark:text-zinc-500">
@@ -203,7 +194,7 @@
             </div>
           </div>
 
-          <!-- Education -->
+          <!-- Education — from DB -->
           <div>
             <h3
               class="mb-6 text-sm font-semibold tracking-widest text-zinc-500 uppercase dark:text-zinc-500"
@@ -212,11 +203,10 @@
             </h3>
             <div class="space-y-4">
               <div
-                v-for="edu in about.education"
-                :key="edu.degree"
+                v-for="edu in education"
+                :key="edu.id"
                 class="flex gap-4 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900"
               >
-                <!-- Icon -->
                 <div
                   class="bg-brand/10 border-brand/20 flex size-10 shrink-0 items-center justify-center rounded-lg border"
                 >
@@ -229,29 +219,23 @@
                   >
                     <path d="M12 14l9-5-9-5-9 5 9 5z" />
                     <path
-                      d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
-                    />
-                    <path
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       stroke-width="2"
-                      d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"
+                      d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"
                     />
                   </svg>
                 </div>
-                <!-- Info -->
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-start justify-between gap-2">
                     <span
                       class="text-sm font-medium text-zinc-900 dark:text-white"
+                      >{{ edu.degree }}</span
                     >
-                      {{ edu.degree }}
-                    </span>
                     <span
                       class="shrink-0 text-xs text-zinc-500 dark:text-zinc-500"
+                      >{{ edu.period }}</span
                     >
-                      {{ edu.period }}
-                    </span>
                   </div>
                   <div class="mt-0.5 text-sm text-zinc-500 dark:text-zinc-500">
                     {{ edu.institution }}
