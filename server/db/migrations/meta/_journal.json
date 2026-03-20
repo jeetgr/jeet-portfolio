@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1773984308211,
+      "tag": "0000_clean_paper_doll",
+      "breakpoints": true
+    }
+  ]
+}
