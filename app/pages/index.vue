@@ -13,5 +13,6 @@
     <HeroSection />
     <ProjectsSection />
     <SkillsSection />
+    <ContactSection />
   </div>
 </template>
