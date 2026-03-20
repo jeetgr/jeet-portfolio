@@ -6,6 +6,7 @@ export const contactRouter = {
     .input(ContactInputSchema)
     .output(ContactOutputSchema)
     .handler(async ({ input }) => {
+      // oxlint-disable-next-line no-console
       console.log('New contact submission:', {
         name: input.name,
         email: input.email,
