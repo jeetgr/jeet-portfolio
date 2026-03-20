@@ -68,7 +68,7 @@
   <section class="relative flex min-h-screen items-center overflow-hidden">
     <!-- Background grid -->
     <div
-      class="absolute inset-0 bg-[linear-gradient(to_right,#8882_1px,transparent_1px),linear-gradient(to_bottom,#8882_1px,transparent_1px)] mask-[radial-gradient(ellipse_80%_80%_at_50%_50%,black,transparent)] bg-size-[48px_48px]"
+      class="absolute inset-0 bg-[linear-gradient(to_right,#8882_1px,transparent_1px),linear-gradient(to_bottom,#8882_1px,transparent_1px)] mask-[radial-gradient(ellipse_80%_80%_at_center,black,transparent)] bg-size-[48px_48px]"
     />
 
     <!-- Glow blob -->

@@ -61,6 +61,9 @@ export default defineNuxtConfig({
     url: 'https://jeetgangwar.com',
     name: 'Jeet Gangwar',
   },
+  sitemap: {
+    zeroRuntime: true,
+  },
 
   // CSS
   css: ['./app/assets/css/main.css'],
