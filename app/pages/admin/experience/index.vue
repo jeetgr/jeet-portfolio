@@ -2,11 +2,15 @@
   definePageMeta({ layout: 'admin', middleware: 'admin' })
   useSeoMeta({ title: 'Experience — Admin', robots: 'noindex' })
 
+
   const { $client } = useNuxtApp()
+
 
   const experiences = ref(await $client.admin.experience.list())
 
+
   const deleting = ref<number | null>(null)
+
 
   const deleteExperience = async (id: number) => {
     if (!confirm('Delete this experience?')) return
@@ -37,8 +41,12 @@
         <thead>
           <tr class="border-b border-zinc-800 bg-zinc-900">
             <th class="px-4 py-3 text-left font-medium text-zinc-500">Role</th>
-            <th class="px-4 py-3 text-left font-medium text-zinc-500">Company</th>
-            <th class="px-4 py-3 text-left font-medium text-zinc-500">Period</th>
+            <th class="px-4 py-3 text-left font-medium text-zinc-500">
+              Company
+            </th>
+            <th class="px-4 py-3 text-left font-medium text-zinc-500">
+              Period
+            </th>
             <th class="px-4 py-3 text-left font-medium text-zinc-500">Order</th>
             <th class="px-4 py-3" />
           </tr>
@@ -52,7 +60,9 @@
             <td class="px-4 py-3 font-medium text-white">{{ exp.role }}</td>
             <td class="px-4 py-3 text-zinc-400">
               {{ exp.company }}
-              <span class="ml-1 text-xs text-zinc-600">· {{ exp.location }}</span>
+              <span class="ml-1 text-xs text-zinc-600"
+                >· {{ exp.location }}</span
+              >
             </td>
             <td class="px-4 py-3 text-zinc-400">
               {{ exp.startDate }} — {{ exp.endDate ?? 'Present' }}
@@ -79,7 +89,10 @@
           <tr v-if="experiences.length === 0">
             <td colspan="5" class="px-4 py-8 text-center text-zinc-500">
               No experience yet.
-              <NuxtLink to="/admin/experience/new" class="text-brand hover:underline">
+              <NuxtLink
+                to="/admin/experience/new"
+                class="text-brand hover:underline"
+              >
                 Add one
               </NuxtLink>
             </td>

@@ -2,11 +2,15 @@
   definePageMeta({ layout: 'admin', middleware: 'admin' })
   useSeoMeta({ title: 'Projects — Admin', robots: 'noindex' })
 
+
   const { $client } = useNuxtApp()
+
 
   const projects = ref(await $client.admin.projects.list())
 
+
   const deleting = ref<number | null>(null)
+
 
   const deleteProject = async (id: number) => {
     if (!confirm('Delete this project?')) return
@@ -39,7 +43,9 @@
           <tr class="border-b border-zinc-800 bg-zinc-900">
             <th class="px-4 py-3 text-left font-medium text-zinc-500">Title</th>
             <th class="px-4 py-3 text-left font-medium text-zinc-500">Tags</th>
-            <th class="px-4 py-3 text-left font-medium text-zinc-500">Featured</th>
+            <th class="px-4 py-3 text-left font-medium text-zinc-500">
+              Featured
+            </th>
             <th class="px-4 py-3 text-left font-medium text-zinc-500">Order</th>
             <th class="px-4 py-3" />
           </tr>
@@ -50,7 +56,9 @@
             :key="project.id"
             class="border-b border-zinc-800 transition-colors last:border-0 hover:bg-zinc-900/50"
           >
-            <td class="px-4 py-3 font-medium text-white">{{ project.title }}</td>
+            <td class="px-4 py-3 font-medium text-white">
+              {{ project.title }}
+            </td>
             <td class="px-4 py-3">
               <div class="flex flex-wrap gap-1.5">
                 <span
@@ -65,7 +73,9 @@
             <td class="px-4 py-3">
               <span
                 :class="
-                  project.featured ? 'bg-green-400/10 text-green-400' : 'bg-zinc-800 text-zinc-500'
+                  project.featured
+                    ? 'bg-green-400/10 text-green-400'
+                    : 'bg-zinc-800 text-zinc-500'
                 "
                 class="rounded px-2 py-0.5 text-xs font-medium"
               >
@@ -94,7 +104,9 @@
           <tr v-if="projects.length === 0">
             <td colspan="5" class="px-4 py-8 text-center text-zinc-500">
               No projects yet.
-              <NuxtLink to="/admin/projects/new" class="text-brand hover:underline"
+              <NuxtLink
+                to="/admin/projects/new"
+                class="text-brand hover:underline"
                 >Add one</NuxtLink
               >
             </td>

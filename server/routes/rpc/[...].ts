@@ -1,7 +1,7 @@
-import { RPCHandler } from '@orpc/server/fetch'
 import { onError } from '@orpc/server'
-import { appRouter } from '~~/server/routers'
+import { RPCHandler } from '@orpc/server/fetch'
 import { ORPCContext } from '~~/server/orpc'
+import { appRouter } from '~~/server/routers'
 
 const handler = new RPCHandler(appRouter, {
   interceptors: [

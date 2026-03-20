@@ -3,19 +3,24 @@
 
   definePageMeta({ layout: 'admin', middleware: 'admin' })
 
+
   const { $client } = useNuxtApp()
   const route = useRoute()
   const id = Number(route.params.id)
   const error = ref('')
 
+
   const projects = await $client.admin.projects.list()
   const project = projects.find((p) => p.id === id)
+
 
   if (!project) {
     throw createError({ statusCode: 404, message: 'Project not found' })
   }
 
+
   useSeoMeta({ title: `Edit ${project.title} — Admin`, robots: 'noindex' })
+
 
   const handleSubmit = async (values: ProjectInput) => {
     error.value = ''

@@ -7,8 +7,14 @@
     <div class="mx-auto max-w-5xl px-6">
       <!-- Section header -->
       <div v-motion-fade-up :duration="600" class="mb-16">
-        <span class="text-brand text-sm font-medium tracking-widest uppercase"> About </span>
-        <h2 class="mt-2 text-3xl font-bold text-zinc-900 sm:text-4xl dark:text-white">Who I Am</h2>
+        <span class="text-brand text-sm font-medium tracking-widest uppercase">
+          About
+        </span>
+        <h2
+          class="mt-2 text-3xl font-bold text-zinc-900 sm:text-4xl dark:text-white"
+        >
+          Who I Am
+        </h2>
       </div>
 
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
@@ -30,13 +36,19 @@
               class="absolute -right-2 -bottom-2 flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-2.5 py-1 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
             >
               <span class="size-2 animate-pulse rounded-full bg-green-500" />
-              <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400"> Available </span>
+              <span
+                class="text-xs font-medium text-zinc-600 dark:text-zinc-400"
+              >
+                Available
+              </span>
             </div>
           </div>
 
           <!-- Quick info -->
           <div class="w-full space-y-3">
-            <div class="flex items-center gap-3 text-sm text-zinc-600 dark:text-zinc-400">
+            <div
+              class="flex items-center gap-3 text-sm text-zinc-600 dark:text-zinc-400"
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 class="text-brand size-4 shrink-0"
@@ -59,7 +71,9 @@
               </svg>
               {{ about.location }}
             </div>
-            <div class="flex items-center gap-3 text-sm text-zinc-600 dark:text-zinc-400">
+            <div
+              class="flex items-center gap-3 text-sm text-zinc-600 dark:text-zinc-400"
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 class="text-brand size-4 shrink-0"
@@ -76,7 +90,9 @@
               </svg>
               {{ about.role }}
             </div>
-            <div class="flex items-center gap-3 text-sm text-zinc-600 dark:text-zinc-400">
+            <div
+              class="flex items-center gap-3 text-sm text-zinc-600 dark:text-zinc-400"
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 class="text-brand size-4 shrink-0"
@@ -117,7 +133,11 @@
         </div>
 
         <!-- Right — bio + experience + education -->
-        <div v-motion-fade-right :duration="600" class="space-y-10 lg:col-span-8">
+        <div
+          v-motion-fade-right
+          :duration="600"
+          class="space-y-10 lg:col-span-8"
+        >
           <!-- Bio -->
           <div class="space-y-4">
             <p
@@ -164,10 +184,14 @@
                 <!-- Info -->
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-start justify-between gap-2">
-                    <span class="text-sm font-medium text-zinc-900 dark:text-white">
+                    <span
+                      class="text-sm font-medium text-zinc-900 dark:text-white"
+                    >
                       {{ exp.role }}
                     </span>
-                    <span class="shrink-0 text-xs text-zinc-500 dark:text-zinc-500">
+                    <span
+                      class="shrink-0 text-xs text-zinc-500 dark:text-zinc-500"
+                    >
                       {{ exp.period }}
                     </span>
                   </div>
@@ -218,10 +242,14 @@
                 <!-- Info -->
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-start justify-between gap-2">
-                    <span class="text-sm font-medium text-zinc-900 dark:text-white">
+                    <span
+                      class="text-sm font-medium text-zinc-900 dark:text-white"
+                    >
                       {{ edu.degree }}
                     </span>
-                    <span class="shrink-0 text-xs text-zinc-500 dark:text-zinc-500">
+                    <span
+                      class="shrink-0 text-xs text-zinc-500 dark:text-zinc-500"
+                    >
                       {{ edu.period }}
                     </span>
                   </div>

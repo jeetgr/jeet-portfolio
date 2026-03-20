@@ -3,12 +3,14 @@
 
   const session = authClient.useSession()
 
+
   const navLinks = [
     { label: 'Dashboard', to: '/admin', icon: '▪' },
     { label: 'Projects', to: '/admin/projects', icon: '▪' },
     { label: 'Skills', to: '/admin/skills', icon: '▪' },
     { label: 'Experience', to: '/admin/experience', icon: '▪' },
   ]
+
 
   const handleSignOut = async () => {
     await authClient.signOut()
@@ -28,7 +30,9 @@
         >
           @jeetgr
         </NuxtLink>
-        <span class="bg-brand/20 text-brand ml-2 rounded px-1.5 py-0.5 text-xs font-medium">
+        <span
+          class="bg-brand/20 text-brand ml-2 rounded px-1.5 py-0.5 text-xs font-medium"
+        >
           admin
         </span>
       </div>

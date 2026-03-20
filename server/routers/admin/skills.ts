@@ -1,8 +1,13 @@
-import { adminProcedure } from '~~/server/orpc'
-import { skills } from '~~/server/db/schema'
-import { DeleteSkillSchema, SkillSchema, UpdateSkillSchema } from '~~/server/schemas/skill'
-import { eq } from 'drizzle-orm'
 import { ORPCError } from '@orpc/client'
+import { eq } from 'drizzle-orm'
+import { skills } from '~~/server/db/schema'
+import { adminProcedure } from '~~/server/orpc'
+import {
+  DeleteSkillSchema,
+  SkillSchema,
+  UpdateSkillSchema,
+} from '~~/server/schemas/skill'
+
 import { db } from '#server/utils/db'
 
 export const adminSkillsRouter = {
@@ -26,7 +31,11 @@ export const adminSkillsRouter = {
 
   update: adminProcedure.input(UpdateSkillSchema).handler(async ({ input }) => {
     const { id, ...data } = input
-    const [skill] = await db.update(skills).set(data).where(eq(skills.id, id)).returning()
+    const [skill] = await db
+      .update(skills)
+      .set(data)
+      .where(eq(skills.id, id))
+      .returning()
 
     if (!skill) {
       throw new ORPCError('INTERNAL_SERVER_ERROR', {

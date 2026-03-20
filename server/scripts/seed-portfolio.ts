@@ -1,6 +1,6 @@
+import { projects, skills, experience, education } from '../db/schema'
 // oxlint-disable no-console
 import { db } from '../utils/db'
-import { projects, skills, experience, education } from '../db/schema'
 
 await db.insert(projects).values([
   {

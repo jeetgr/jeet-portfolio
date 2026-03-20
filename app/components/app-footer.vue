@@ -1,6 +1,7 @@
 <script setup lang="ts">
   const year = new Date().getFullYear()
 
+
   const links = [
     { label: 'GitHub', href: 'https://github.com/jeetgr' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/jeet-gangwar' },

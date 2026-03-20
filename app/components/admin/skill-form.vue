@@ -1,21 +1,31 @@
 <script setup lang="ts">
-  import { useForm } from 'vee-validate'
   import { toTypedSchema } from '@vee-validate/valibot'
-  import { SkillSchema, type SkillInput } from '#server/schemas/skill'
+  import { useForm } from 'vee-validate'
+
   import type { Skill } from '#server/db/schema'
+  import { SkillSchema, type SkillInput } from '#server/schemas/skill'
 
   const { skill } = defineProps<{
     skill?: Skill
   }>()
 
+
   const emit = defineEmits<{
     submit: [values: SkillInput]
   }>()
 
+
   const isEditing = computed(() => !!skill)
 
-  const categories = ['Frontend', 'Backend', 'Databases', 'DevOps & Tools'] as const
+
+  const categories = [
+    'Frontend',
+    'Backend',
+    'Databases',
+    'DevOps & Tools',
+  ] as const
   const levels = ['primary', 'secondary'] as const
+
 
   const { defineField, handleSubmit, errors, isSubmitting } = useForm({
     validationSchema: toTypedSchema(SkillSchema),
@@ -31,11 +41,13 @@
         },
   })
 
+
   const [name, nameAttrs] = defineField('name')
   const [icon, iconAttrs] = defineField('icon')
   const [category, categoryAttrs] = defineField('category')
   const [level, levelAttrs] = defineField('level')
   const [order, orderAttrs] = defineField('order')
+
 
   const onSubmit = handleSubmit((values) => {
     emit('submit', values)
@@ -47,7 +59,9 @@
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
       <!-- Name -->
       <div>
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Name</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Name</label
+        >
         <input
           v-model="name"
           v-bind="nameAttrs"
@@ -95,7 +109,9 @@
 
       <!-- Category -->
       <div>
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Category</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Category</label
+        >
         <select
           v-model="category"
           v-bind="categoryAttrs"
@@ -111,7 +127,9 @@
 
       <!-- Level -->
       <div>
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Level</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Level</label
+        >
         <select
           v-model="level"
           v-bind="levelAttrs"
@@ -119,7 +137,11 @@
           :class="{ 'border-red-600': errors.level }"
         >
           <option v-for="l in levels" :key="l" :value="l">
-            {{ l === 'primary' ? 'Primary — shown prominently' : 'Secondary — shown smaller' }}
+            {{
+              l === 'primary'
+                ? 'Primary — shown prominently'
+                : 'Secondary — shown smaller'
+            }}
           </option>
         </select>
         <VeeErrorMessage name="level" class="mt-1.5 text-xs text-red-400" />
@@ -127,7 +149,9 @@
 
       <!-- Order -->
       <div>
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Order</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Order</label
+        >
         <input
           v-model="order"
           v-bind="orderAttrs"
@@ -138,7 +162,9 @@
 
       <!-- Live preview card -->
       <div>
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Preview</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Preview</label
+        >
         <div
           class="inline-flex items-center gap-2.5 rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5"
         >
@@ -148,7 +174,9 @@
             {{ name || 'Skill name' }}
           </span>
         </div>
-        <p class="mt-1.5 text-xs text-zinc-600">How it appears on your portfolio</p>
+        <p class="mt-1.5 text-xs text-zinc-600">
+          How it appears on your portfolio
+        </p>
       </div>
     </div>
 
@@ -180,7 +208,9 @@
             d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
           />
         </svg>
-        {{ isSubmitting ? 'Saving...' : isEditing ? 'Save changes' : 'Add skill' }}
+        {{
+          isSubmitting ? 'Saving...' : isEditing ? 'Save changes' : 'Add skill'
+        }}
       </button>
       <NuxtLink
         to="/admin/skills"

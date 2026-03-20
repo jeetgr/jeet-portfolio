@@ -9,8 +9,12 @@
     <div class="mx-auto max-w-5xl px-6">
       <!-- Section header -->
       <div v-motion-fade-up :duration="600" class="mb-16">
-        <span class="text-brand text-sm font-medium tracking-widest uppercase"> Work </span>
-        <h2 class="mt-2 text-3xl font-bold text-zinc-900 sm:text-4xl dark:text-white">
+        <span class="text-brand text-sm font-medium tracking-widest uppercase">
+          Work
+        </span>
+        <h2
+          class="mt-2 text-3xl font-bold text-zinc-900 sm:text-4xl dark:text-white"
+        >
           Featured Projects
         </h2>
 
@@ -33,7 +37,12 @@
       </div>
 
       <!-- GitHub CTA -->
-      <div v-motion-fade-up :duration="600" :delay="300" class="mt-12 text-center">
+      <div
+        v-motion-fade-up
+        :duration="600"
+        :delay="300"
+        class="mt-12 text-center"
+      >
         <a
           href="https://github.com/jeetgr"
           target="_blank"

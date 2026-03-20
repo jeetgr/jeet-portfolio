@@ -1,21 +1,28 @@
 <script setup lang="ts">
-  import { authClient } from '~/lib/auth-client'
-  import { useForm } from 'vee-validate'
   import { toTypedSchema } from '@vee-validate/valibot'
   import * as v from 'valibot'
+  import { useForm } from 'vee-validate'
+
+  import { authClient } from '~/lib/auth-client'
 
   definePageMeta({
     layout: false,
   })
+
 
   useSeoMeta({
     title: 'Admin Login',
     robots: 'noindex',
   })
 
+
   const loginSchema = toTypedSchema(
     v.object({
-      email: v.pipe(v.string(), v.nonEmpty('Email is required'), v.email('Invalid email address')),
+      email: v.pipe(
+        v.string(),
+        v.nonEmpty('Email is required'),
+        v.email('Invalid email address'),
+      ),
       password: v.pipe(
         v.string(),
         v.nonEmpty('Password is required'),
@@ -24,14 +31,18 @@
     }),
   )
 
+
   const { defineField, handleSubmit, errors, isSubmitting } = useForm({
     validationSchema: loginSchema,
   })
 
+
   const [email, emailAttrs] = defineField('email')
   const [password, passwordAttrs] = defineField('password')
 
+
   const serverError = ref('')
+
 
   const handleLogin = handleSubmit(async (values) => {
     serverError.value = ''
@@ -71,7 +82,12 @@
 
         <!-- Email -->
         <div>
-          <label for="email" class="mb-1.5 block text-sm font-medium text-zinc-400"> Email </label>
+          <label
+            for="email"
+            class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >
+            Email
+          </label>
           <input
             id="email"
             v-model="email"
@@ -89,7 +105,10 @@
 
         <!-- Password -->
         <div>
-          <label for="password" class="mb-1.5 block text-sm font-medium text-zinc-400">
+          <label
+            for="password"
+            class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >
             Password
           </label>
           <input
@@ -104,7 +123,10 @@
               errors.password ? 'border-red-600' : 'border-zinc-800',
             ]"
           />
-          <VeeErrorMessage name="password" class="mt-1.5 text-xs text-red-400" />
+          <VeeErrorMessage
+            name="password"
+            class="mt-1.5 text-xs text-red-400"
+          />
         </div>
 
         <!-- Submit -->

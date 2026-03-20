@@ -1,8 +1,9 @@
 import { RouterClient } from '@orpc/server'
-import { contactRouter } from './contact'
+
+import { adminExperienceRouter } from './admin/experience'
 import { adminProjectsRouter } from './admin/projects'
 import { adminSkillsRouter } from './admin/skills'
-import { adminExperienceRouter } from './admin/experience'
+import { contactRouter } from './contact'
 
 export const appRouter = {
   contact: contactRouter,

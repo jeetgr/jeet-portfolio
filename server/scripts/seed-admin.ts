@@ -1,15 +1,18 @@
 // oxlint-disable no-console
 
+import { eq } from 'drizzle-orm'
+
+import { user } from '../db/schema'
 import { auth } from '../utils/auth'
 import { db } from '../utils/db'
-import { user } from '../db/schema'
-import { eq } from 'drizzle-orm'
 
 const seedAdmin = async () => {
   console.log('Creating admin user...')
 
   const email = process.env.ADMIN_EMAIL ? String(process.env.ADMIN_EMAIL) : null
-  const password = process.env.ADMIN_PASSWORD ? String(process.env.ADMIN_PASSWORD) : null
+  const password = process.env.ADMIN_PASSWORD
+    ? String(process.env.ADMIN_PASSWORD)
+    : null
   const name = process.env.ADMIN_NAME ? String(process.env.ADMIN_NAME) : null
 
   if (!email || !password || !name) {

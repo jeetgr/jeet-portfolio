@@ -2,11 +2,15 @@
   definePageMeta({ layout: 'admin', middleware: 'admin' })
   useSeoMeta({ title: 'Skills — Admin', robots: 'noindex' })
 
+
   const { $client } = useNuxtApp()
+
 
   const skills = ref(await $client.admin.skills.list())
 
+
   const deleting = ref<number | null>(null)
+
 
   const deleteSkill = async (id: number) => {
     if (!confirm('Delete this skill?')) return
@@ -15,6 +19,7 @@
     skills.value = skills.value.filter((s) => s.id !== id)
     deleting.value = null
   }
+
 
   // group by category for display
   const grouped = computed(() => {
@@ -53,19 +58,31 @@
       >
         <!-- Category header -->
         <div class="border-b border-zinc-800 bg-zinc-900 px-4 py-3">
-          <span class="text-xs font-semibold tracking-widest text-zinc-500 uppercase">
+          <span
+            class="text-xs font-semibold tracking-widest text-zinc-500 uppercase"
+          >
             {{ category }}
           </span>
-          <span class="ml-2 text-xs text-zinc-600"> {{ categorySkills.length }} skills </span>
+          <span class="ml-2 text-xs text-zinc-600">
+            {{ categorySkills.length }} skills
+          </span>
         </div>
 
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-zinc-800">
-              <th class="px-4 py-3 text-left font-medium text-zinc-500">Skill</th>
-              <th class="px-4 py-3 text-left font-medium text-zinc-500">Icon class</th>
-              <th class="px-4 py-3 text-left font-medium text-zinc-500">Level</th>
-              <th class="px-4 py-3 text-left font-medium text-zinc-500">Order</th>
+              <th class="px-4 py-3 text-left font-medium text-zinc-500">
+                Skill
+              </th>
+              <th class="px-4 py-3 text-left font-medium text-zinc-500">
+                Icon class
+              </th>
+              <th class="px-4 py-3 text-left font-medium text-zinc-500">
+                Level
+              </th>
+              <th class="px-4 py-3 text-left font-medium text-zinc-500">
+                Order
+              </th>
               <th class="px-4 py-3" />
             </tr>
           </thead>
@@ -83,7 +100,9 @@
                 </div>
               </td>
               <td class="px-4 py-3">
-                <code class="rounded bg-zinc-900 px-2 py-0.5 font-mono text-xs text-zinc-500">
+                <code
+                  class="rounded bg-zinc-900 px-2 py-0.5 font-mono text-xs text-zinc-500"
+                >
                   {{ skill.icon }}
                 </code>
               </td>
@@ -128,7 +147,9 @@
         class="rounded-xl border border-zinc-800 px-4 py-8 text-center text-zinc-500"
       >
         No skills yet.
-        <NuxtLink to="/admin/skills/new" class="text-brand hover:underline"> Add one </NuxtLink>
+        <NuxtLink to="/admin/skills/new" class="text-brand hover:underline">
+          Add one
+        </NuxtLink>
       </div>
     </div>
   </div>

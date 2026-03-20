@@ -3,19 +3,24 @@
 
   definePageMeta({ layout: 'admin', middleware: 'admin' })
 
+
   const { $client } = useNuxtApp()
   const route = useRoute()
   const id = Number(route.params.id)
   const error = ref('')
 
+
   const skills = await $client.admin.skills.list()
   const skill = skills.find((s) => s.id === id)
+
 
   if (!skill) {
     throw createError({ statusCode: 404, message: 'Skill not found' })
   }
 
+
   useSeoMeta({ title: `Edit ${skill.name} — Admin`, robots: 'noindex' })
+
 
   const handleSubmit = async (values: SkillInput) => {
     error.value = ''
@@ -31,7 +36,10 @@
 <template>
   <div>
     <div class="mb-8">
-      <NuxtLink to="/admin/skills" class="text-sm text-zinc-500 transition-colors hover:text-white">
+      <NuxtLink
+        to="/admin/skills"
+        class="text-sm text-zinc-500 transition-colors hover:text-white"
+      >
         ← Skills
       </NuxtLink>
     </div>
@@ -41,7 +49,9 @@
         <i :class="[skill.icon, 'text-3xl']" />
         <div>
           <h1 class="font-heading text-2xl font-bold text-white">Edit Skill</h1>
-          <p class="text-sm text-zinc-500">{{ skill.name }} · {{ skill.category }}</p>
+          <p class="text-sm text-zinc-500">
+            {{ skill.name }} · {{ skill.category }}
+          </p>
         </div>
       </div>
     </div>

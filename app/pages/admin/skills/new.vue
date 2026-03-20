@@ -4,8 +4,10 @@
   definePageMeta({ layout: 'admin', middleware: 'admin' })
   useSeoMeta({ title: 'New Skill — Admin', robots: 'noindex' })
 
+
   const { $client } = useNuxtApp()
   const error = ref('')
+
 
   const handleSubmit = async (values: SkillInput) => {
     error.value = ''
@@ -21,7 +23,10 @@
 <template>
   <div>
     <div class="mb-8">
-      <NuxtLink to="/admin/skills" class="text-sm text-zinc-500 transition-colors hover:text-white">
+      <NuxtLink
+        to="/admin/skills"
+        class="text-sm text-zinc-500 transition-colors hover:text-white"
+      >
         ← Skills
       </NuxtLink>
     </div>

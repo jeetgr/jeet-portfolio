@@ -74,7 +74,9 @@
       </div>
 
       <!-- Description -->
-      <p class="flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+      <p
+        class="flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"
+      >
         {{ project.longDescription }}
       </p>
 

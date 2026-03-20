@@ -4,8 +4,10 @@
   definePageMeta({ layout: 'admin', middleware: 'admin' })
   useSeoMeta({ title: 'New Project — Admin', robots: 'noindex' })
 
+
   const { $client } = useNuxtApp()
   const error = ref('')
+
 
   const handleSubmit = async (values: ProjectInput) => {
     error.value = ''

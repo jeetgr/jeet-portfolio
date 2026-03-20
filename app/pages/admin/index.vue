@@ -2,13 +2,16 @@
   definePageMeta({ layout: 'admin', middleware: 'admin' })
   useSeoMeta({ title: 'Admin Dashboard', robots: 'noindex' })
 
+
   const { $client } = useNuxtApp()
+
 
   const [projects, skills, experience] = await Promise.all([
     $client.admin.projects.list(),
     $client.admin.skills.list(),
     $client.admin.experience.list(),
   ])
+
 
   const stats = [
     { label: 'Projects', value: projects.length, to: '/admin/projects' },

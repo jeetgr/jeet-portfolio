@@ -1,7 +1,7 @@
 import { defineConfig } from 'oxfmt'
 
 export default defineConfig({
-  printWidth: 100,
+  printWidth: 80,
   tabWidth: 2,
   useTabs: false,
   semi: false,
@@ -9,7 +9,15 @@ export default defineConfig({
   bracketSpacing: true,
   arrowParens: 'always',
   vueIndentScriptAndStyle: true,
+  sortImports: {},
   sortPackageJson: true,
   sortTailwindcss: {},
-  ignorePatterns: ['node_modules', '.nuxt', '.output', 'dist', '.vscode', '**/db/migrations/**'],
+  ignorePatterns: [
+    'node_modules',
+    '.nuxt',
+    '.output',
+    'dist',
+    '.vscode',
+    '**/db/migrations/**',
+  ],
 })

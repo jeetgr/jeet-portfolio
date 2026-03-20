@@ -1,6 +1,6 @@
 <script setup lang="ts">
-  import { useForm } from 'vee-validate'
   import { toTypedSchema } from '@vee-validate/valibot'
+  import { useForm } from 'vee-validate'
   import type { Project } from '~~/server/db/schema'
   import { ProjectSchema, type ProjectInput } from '~~/server/schemas/project'
 
@@ -8,11 +8,14 @@
     project?: Project
   }>()
 
+
   const emit = defineEmits<{
     submit: [values: ProjectInput]
   }>()
 
+
   const isEditing = computed(() => !!project)
+
 
   const { defineField, handleSubmit, errors, isSubmitting } = useForm({
     validationSchema: toTypedSchema(ProjectSchema),
@@ -33,6 +36,7 @@
         },
   })
 
+
   const [title, titleAttrs] = defineField('title')
   const [description, descriptionAttrs] = defineField('description')
   const [longDescription, longDescriptionAttrs] = defineField('longDescription')
@@ -41,6 +45,7 @@
   const [featured, featuredAttrs] = defineField('featured')
   const [order, orderAttrs] = defineField('order')
   const [tags] = defineField('tags')
+
 
   // Tags input helper
   const tagInput = ref('')
@@ -55,6 +60,7 @@
     tags.value = tags.value?.filter((t: string) => t !== tag)
   }
 
+
   const onSubmit = handleSubmit((values) => {
     emit('submit', values)
   })
@@ -65,7 +71,9 @@
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
       <!-- Title -->
       <div class="sm:col-span-2">
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Title</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Title</label
+        >
         <input
           v-model="title"
           v-bind="titleAttrs"
@@ -79,7 +87,9 @@
 
       <!-- Description -->
       <div class="sm:col-span-2">
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Short description</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Short description</label
+        >
         <input
           v-model="description"
           v-bind="descriptionAttrs"
@@ -88,12 +98,17 @@
           class="focus:ring-brand/50 focus:border-brand w-full rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-white placeholder-zinc-600 transition focus:ring-2 focus:outline-none"
           :class="{ 'border-red-600': errors.description }"
         />
-        <VeeErrorMessage name="description" class="mt-1.5 text-xs text-red-400" />
+        <VeeErrorMessage
+          name="description"
+          class="mt-1.5 text-xs text-red-400"
+        />
       </div>
 
       <!-- Long description -->
       <div class="sm:col-span-2">
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Full description</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Full description</label
+        >
         <textarea
           v-model="longDescription"
           v-bind="longDescriptionAttrs"
@@ -102,12 +117,17 @@
           class="focus:ring-brand/50 focus:border-brand w-full resize-none rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-white placeholder-zinc-600 transition focus:ring-2 focus:outline-none"
           :class="{ 'border-red-600': errors.longDescription }"
         />
-        <VeeErrorMessage name="longDescription" class="mt-1.5 text-xs text-red-400" />
+        <VeeErrorMessage
+          name="longDescription"
+          class="mt-1.5 text-xs text-red-400"
+        />
       </div>
 
       <!-- Tags -->
       <div class="sm:col-span-2">
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Tags</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Tags</label
+        >
         <div class="mb-2 flex flex-wrap gap-2">
           <span
             v-for="tag in tags"
@@ -144,7 +164,9 @@
 
       <!-- GitHub -->
       <div>
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">GitHub URL</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >GitHub URL</label
+        >
         <input
           v-model="github"
           v-bind="githubAttrs"
@@ -158,7 +180,9 @@
 
       <!-- Live -->
       <div>
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Live URL</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Live URL</label
+        >
         <input
           v-model="live"
           v-bind="liveAttrs"
@@ -172,7 +196,9 @@
 
       <!-- Order -->
       <div>
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Order</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Order</label
+        >
         <input
           v-model="order"
           v-bind="orderAttrs"
@@ -190,7 +216,10 @@
           type="checkbox"
           class="text-brand focus:ring-brand/50 size-4 rounded border-zinc-700 bg-zinc-900"
         />
-        <label for="featured" class="cursor-pointer text-sm font-medium text-zinc-400">
+        <label
+          for="featured"
+          class="cursor-pointer text-sm font-medium text-zinc-400"
+        >
           Featured project
         </label>
       </div>
@@ -224,7 +253,13 @@
             d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
           />
         </svg>
-        {{ isSubmitting ? 'Saving...' : isEditing ? 'Save changes' : 'Create project' }}
+        {{
+          isSubmitting
+            ? 'Saving...'
+            : isEditing
+              ? 'Save changes'
+              : 'Create project'
+        }}
       </button>
       <NuxtLink
         to="/admin/projects"

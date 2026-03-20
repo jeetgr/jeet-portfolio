@@ -7,14 +7,15 @@ export const useContactForm = () => {
 
   const validationSchema = toTypedSchema(ContactInputSchema)
 
-  const { handleSubmit, resetForm, isSubmitting, errors, defineField } = useForm({
-    validationSchema,
-    initialValues: {
-      name: '',
-      email: '',
-      message: '',
-    },
-  })
+  const { handleSubmit, resetForm, isSubmitting, errors, defineField } =
+    useForm({
+      validationSchema,
+      initialValues: {
+        name: '',
+        email: '',
+        message: '',
+      },
+    })
 
   const [name, nameAttrs] = defineField('name')
   const [email, emailAttrs] = defineField('email')

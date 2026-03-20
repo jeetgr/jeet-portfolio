@@ -2,11 +2,18 @@ import { ORPCError } from '@orpc/client'
 import { asc, eq } from 'drizzle-orm'
 import { projects } from '~~/server/db/schema'
 import { adminProcedure } from '~~/server/orpc'
-import { ProjectSchema, UpdateProjectSchema, DeleteProjectSchema } from '~~/server/schemas/project'
+import {
+  ProjectSchema,
+  UpdateProjectSchema,
+  DeleteProjectSchema,
+} from '~~/server/schemas/project'
+
 import { db } from '#server/utils/db'
 
 export const adminProjectsRouter = {
-  list: adminProcedure.handler(async () => db.select().from(projects).orderBy(asc(projects.order))),
+  list: adminProcedure.handler(async () =>
+    db.select().from(projects).orderBy(asc(projects.order)),
+  ),
 
   create: adminProcedure.input(ProjectSchema).handler(async ({ input }) => {
     const [project] = await db
@@ -26,25 +33,33 @@ export const adminProjectsRouter = {
     return project
   }),
 
-  update: adminProcedure.input(UpdateProjectSchema).handler(async ({ input }) => {
-    const { id, ...data } = input
-    const [project] = await db
-      .update(projects)
-      .set({ ...data, tags: JSON.stringify(data.tags), updatedAt: new Date() })
-      .where(eq(projects.id, id))
-      .returning()
+  update: adminProcedure
+    .input(UpdateProjectSchema)
+    .handler(async ({ input }) => {
+      const { id, ...data } = input
+      const [project] = await db
+        .update(projects)
+        .set({
+          ...data,
+          tags: JSON.stringify(data.tags),
+          updatedAt: new Date(),
+        })
+        .where(eq(projects.id, id))
+        .returning()
 
-    if (!project) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Failed to update project',
-      })
-    }
+      if (!project) {
+        throw new ORPCError('INTERNAL_SERVER_ERROR', {
+          message: 'Failed to update project',
+        })
+      }
 
-    return project
-  }),
+      return project
+    }),
 
-  delete: adminProcedure.input(DeleteProjectSchema).handler(async ({ input }) => {
-    await db.delete(projects).where(eq(projects.id, input.id))
-    return { success: true }
-  }),
+  delete: adminProcedure
+    .input(DeleteProjectSchema)
+    .handler(async ({ input }) => {
+      await db.delete(projects).where(eq(projects.id, input.id))
+      return { success: true }
+    }),
 }

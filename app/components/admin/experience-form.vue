@@ -1,18 +1,25 @@
 <script setup lang="ts">
-  import { useForm } from 'vee-validate'
   import { toTypedSchema } from '@vee-validate/valibot'
-  import { ExperienceSchema, type ExperienceInput } from '#server/schemas/experience'
+  import { useForm } from 'vee-validate'
+
   import type { Experience } from '#server/db/schema'
+  import {
+    ExperienceSchema,
+    type ExperienceInput,
+  } from '#server/schemas/experience'
 
   const { experience } = defineProps<{
     experience?: Experience
   }>()
 
+
   const emit = defineEmits<{
     submit: [values: ExperienceInput]
   }>()
 
+
   const isEditing = computed(() => !!experience)
+
 
   const { defineField, handleSubmit, errors, isSubmitting } = useForm({
     validationSchema: toTypedSchema(ExperienceSchema),
@@ -28,12 +35,14 @@
         },
   })
 
+
   const [role, roleAttrs] = defineField('role')
   const [company, companyAttrs] = defineField('company')
   const [location, locationAttrs] = defineField('location')
   const [startDate, startDateAttrs] = defineField('startDate')
   const [endDate, endDateAttrs] = defineField('endDate')
   const [order, orderAttrs] = defineField('order')
+
 
   const onSubmit = handleSubmit((values) => {
     // convert empty endDate string to undefined — means "Present"
@@ -49,7 +58,9 @@
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
       <!-- Role -->
       <div class="sm:col-span-2">
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Role</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Role</label
+        >
         <input
           v-model="role"
           v-bind="roleAttrs"
@@ -63,7 +74,9 @@
 
       <!-- Company -->
       <div>
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Company</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Company</label
+        >
         <input
           v-model="company"
           v-bind="companyAttrs"
@@ -77,7 +90,9 @@
 
       <!-- Location -->
       <div>
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Location</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Location</label
+        >
         <input
           v-model="location"
           v-bind="locationAttrs"
@@ -91,7 +106,9 @@
 
       <!-- Start date -->
       <div>
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Start date</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Start date</label
+        >
         <input
           v-model="startDate"
           v-bind="startDateAttrs"
@@ -107,7 +124,9 @@
       <div>
         <label class="mb-1.5 block text-sm font-medium text-zinc-400">
           End date
-          <span class="ml-1 font-normal text-zinc-600">(leave empty for Present)</span>
+          <span class="ml-1 font-normal text-zinc-600"
+            >(leave empty for Present)</span
+          >
         </label>
         <input
           v-model="endDate"
@@ -120,7 +139,9 @@
 
       <!-- Order -->
       <div>
-        <label class="mb-1.5 block text-sm font-medium text-zinc-400">Order</label>
+        <label class="mb-1.5 block text-sm font-medium text-zinc-400"
+          >Order</label
+        >
         <input
           v-model="order"
           v-bind="orderAttrs"
@@ -158,7 +179,13 @@
             d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
           />
         </svg>
-        {{ isSubmitting ? 'Saving...' : isEditing ? 'Save changes' : 'Add experience' }}
+        {{
+          isSubmitting
+            ? 'Saving...'
+            : isEditing
+              ? 'Save changes'
+              : 'Add experience'
+        }}
       </button>
       <NuxtLink
         to="/admin/experience"

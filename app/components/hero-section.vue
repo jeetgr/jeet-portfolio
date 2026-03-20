@@ -7,17 +7,21 @@
     'Open Source Enthusiast',
   ]
 
+
   const currentRole = ref('')
   const currentIndex = ref(0)
   const isDeleting = ref(false)
   const typingSpeed = ref(100)
 
+
   const type = () => {
     const fullText = roles[currentIndex.value]
     if (!fullText) return
 
+
     if (!isDeleting.value) {
       currentRole.value = fullText.slice(0, currentRole.value.length + 1)
+
 
       if (currentRole.value === fullText) {
         // pause at end before deleting
@@ -29,6 +33,7 @@
     } else {
       currentRole.value = fullText.slice(0, currentRole.value.length - 1)
 
+
       if (currentRole.value === '') {
         isDeleting.value = false
         currentIndex.value = (currentIndex.value + 1) % roles.length
@@ -38,12 +43,15 @@
       }
     }
 
+
     setTimeout(type, typingSpeed.value)
   }
+
 
   onMounted(() => {
     type()
   })
+
 
   const socials = [
     {
@@ -100,8 +108,15 @@
       </h1>
 
       <!-- Typing animation -->
-      <div v-motion-fade-up :duration="600" :delay="200" class="mt-4 flex h-10 items-center">
-        <span class="text-xl font-medium text-zinc-600 sm:text-2xl dark:text-zinc-400">
+      <div
+        v-motion-fade-up
+        :duration="600"
+        :delay="200"
+        class="mt-4 flex h-10 items-center"
+      >
+        <span
+          class="text-xl font-medium text-zinc-600 sm:text-2xl dark:text-zinc-400"
+        >
           {{ currentRole }}<span class="text-brand animate-pulse">|</span>
         </span>
       </div>
@@ -113,12 +128,18 @@
         :delay="300"
         class="mt-6 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400"
       >
-        Full-stack developer with 1.5+ years of experience building modern web apps. I love clean
-        architecture, real-time systems, and shipping things that matter.
+        Full-stack developer with 1.5+ years of experience building modern web
+        apps. I love clean architecture, real-time systems, and shipping things
+        that matter.
       </p>
 
       <!-- CTA buttons -->
-      <div v-motion-fade-up :duration="600" :delay="400" class="mt-10 flex flex-wrap gap-4">
+      <div
+        v-motion-fade-up
+        :duration="600"
+        :delay="400"
+        class="mt-10 flex flex-wrap gap-4"
+      >
         <a
           href="#projects"
           class="bg-brand hover:bg-brand-dark rounded-lg px-6 py-3 font-medium text-white transition-colors duration-200"
@@ -134,7 +155,12 @@
       </div>
 
       <!-- Social links -->
-      <div v-motion-fade-up :duration="600" :delay="500" class="mt-10 flex items-center gap-4">
+      <div
+        v-motion-fade-up
+        :duration="600"
+        :delay="500"
+        class="mt-10 flex items-center gap-4"
+      >
         <a
           v-for="social in socials"
           :key="social.label"

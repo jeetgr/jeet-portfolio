@@ -3,19 +3,24 @@
 
   definePageMeta({ layout: 'admin', middleware: 'admin' })
 
+
   const { $client } = useNuxtApp()
   const route = useRoute()
   const id = Number(route.params.id)
   const error = ref('')
 
+
   const experiences = await $client.admin.experience.list()
   const experience = experiences.find((e) => e.id === id)
+
 
   if (!experience) {
     throw createError({ statusCode: 404, message: 'Experience not found' })
   }
 
+
   useSeoMeta({ title: `Edit ${experience.role} — Admin`, robots: 'noindex' })
+
 
   const handleSubmit = async (values: ExperienceInput) => {
     error.value = ''
@@ -40,8 +45,12 @@
     </div>
 
     <div class="mb-8">
-      <h1 class="font-heading text-2xl font-bold text-white">Edit Experience</h1>
-      <p class="mt-1 text-sm text-zinc-500">{{ experience.role }} · {{ experience.company }}</p>
+      <h1 class="font-heading text-2xl font-bold text-white">
+        Edit Experience
+      </h1>
+      <p class="mt-1 text-sm text-zinc-500">
+        {{ experience.role }} · {{ experience.company }}
+      </p>
     </div>
 
     <div

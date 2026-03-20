@@ -1,8 +1,16 @@
 import * as v from 'valibot'
 
 export const ContactInputSchema = v.object({
-  name: v.pipe(v.string(), v.nonEmpty('Name is required'), v.maxLength(100, 'Name is too long')),
-  email: v.pipe(v.string(), v.nonEmpty('Email is required'), v.email('Invalid email address')),
+  name: v.pipe(
+    v.string(),
+    v.nonEmpty('Name is required'),
+    v.maxLength(100, 'Name is too long'),
+  ),
+  email: v.pipe(
+    v.string(),
+    v.nonEmpty('Email is required'),
+    v.email('Invalid email address'),
+  ),
   message: v.pipe(
     v.string(),
     v.nonEmpty('Message is required'),

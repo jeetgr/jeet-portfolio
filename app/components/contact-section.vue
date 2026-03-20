@@ -13,6 +13,7 @@
     submit,
   } = useContactForm()
 
+
   const socials = [
     {
       label: 'jeetgangwar625@gmail.com',
@@ -37,12 +38,17 @@
     <div class="mx-auto max-w-5xl px-6">
       <!-- Section header -->
       <div v-motion-fade-up :duration="600" class="mb-16">
-        <span class="text-brand text-sm font-medium tracking-widest uppercase"> Contact </span>
-        <h2 class="mt-2 text-3xl font-bold text-zinc-900 sm:text-4xl dark:text-white">
+        <span class="text-brand text-sm font-medium tracking-widest uppercase">
+          Contact
+        </span>
+        <h2
+          class="mt-2 text-3xl font-bold text-zinc-900 sm:text-4xl dark:text-white"
+        >
           Let's Work Together
         </h2>
         <p class="mt-3 max-w-lg text-zinc-600 dark:text-zinc-400">
-          Have a project in mind or just want to chat? I'm always open to new opportunities.
+          Have a project in mind or just want to chat? I'm always open to new
+          opportunities.
         </p>
       </div>
 
@@ -50,8 +56,8 @@
         <!-- Left — contact info -->
         <div v-motion-fade-left :duration="600" class="space-y-8">
           <p class="leading-relaxed text-zinc-600 dark:text-zinc-400">
-            I'm currently open to full-time roles and freelance projects. Whether it's a quick
-            question or a big idea — drop me a message.
+            I'm currently open to full-time roles and freelance projects.
+            Whether it's a quick question or a big idea — drop me a message.
           </p>
 
           <div class="space-y-4">
@@ -120,7 +126,10 @@
                 ]"
               />
               <!-- VeeValidate error -->
-              <VeeErrorMessage name="name" class="mt-1.5 text-xs text-red-500 dark:text-red-400" />
+              <VeeErrorMessage
+                name="name"
+                class="mt-1.5 text-xs text-red-500 dark:text-red-400"
+              />
             </div>
 
             <!-- Email -->
@@ -145,7 +154,10 @@
                     : 'border-zinc-200 dark:border-zinc-800',
                 ]"
               />
-              <VeeErrorMessage name="email" class="mt-1.5 text-xs text-red-500 dark:text-red-400" />
+              <VeeErrorMessage
+                name="email"
+                class="mt-1.5 text-xs text-red-500 dark:text-red-400"
+              />
             </div>
 
             <!-- Message -->
