@@ -79,6 +79,9 @@
     <div class="relative mx-auto max-w-5xl px-6 py-32">
       <!-- Badge -->
       <div
+        v-motion-fade-up
+        :duration="600"
+        :delay="0"
         class="mb-8 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
       >
         <span class="size-2 animate-pulse rounded-full bg-green-500" />
@@ -87,6 +90,9 @@
 
       <!-- Main heading -->
       <h1
+        v-motion-fade-up
+        :duration="600"
+        :delay="100"
         class="text-5xl leading-tight font-bold text-zinc-900 sm:text-6xl lg:text-7xl dark:text-white"
       >
         Hey, I'm<br />
@@ -94,7 +100,7 @@
       </h1>
 
       <!-- Typing animation -->
-      <div class="mt-4 flex h-10 items-center">
+      <div v-motion-fade-up :duration="600" :delay="200" class="mt-4 flex h-10 items-center">
         <span class="text-xl font-medium text-zinc-600 sm:text-2xl dark:text-zinc-400">
           {{ currentRole }}<span class="text-brand animate-pulse">|</span>
         </span>
@@ -102,6 +108,9 @@
 
       <!-- Bio -->
       <p
+        v-motion-fade-up
+        :duration="600"
+        :delay="300"
         class="mt-6 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400"
       >
         Full-stack developer with 1.5+ years of experience building modern web apps. I love clean
@@ -109,7 +118,7 @@
       </p>
 
       <!-- CTA buttons -->
-      <div class="mt-10 flex flex-wrap gap-4">
+      <div v-motion-fade-up :duration="600" :delay="400" class="mt-10 flex flex-wrap gap-4">
         <a
           href="#projects"
           class="bg-brand hover:bg-brand-dark rounded-lg px-6 py-3 font-medium text-white transition-colors duration-200"
@@ -125,7 +134,7 @@
       </div>
 
       <!-- Social links -->
-      <div class="mt-10 flex items-center gap-4">
+      <div v-motion-fade-up :duration="600" :delay="500" class="mt-10 flex items-center gap-4">
         <a
           v-for="social in socials"
           :key="social.label"

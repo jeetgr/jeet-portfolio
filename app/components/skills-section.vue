@@ -6,7 +6,7 @@
   <section id="skills" class="section-divider py-24">
     <div class="mx-auto max-w-5xl px-6">
       <!-- Section header -->
-      <div class="mb-16">
+      <div v-motion-fade-up :duration="600" class="mb-16">
         <span class="text-brand text-sm font-medium tracking-widest uppercase"> Tech Stack </span>
         <h2 class="mt-2 text-3xl font-bold text-zinc-900 sm:text-4xl dark:text-white">
           Skills & Technologies
@@ -18,7 +18,13 @@
 
       <!-- Skill categories -->
       <div class="space-y-12">
-        <div v-for="category in skillCategories" :key="category.title">
+        <div
+          v-for="(category, index) in skillCategories"
+          :key="category.title"
+          v-motion-fade-up
+          :duration="600"
+          :delay="index * 150"
+        >
           <!-- Category title -->
           <h3
             class="mb-6 text-sm font-semibold tracking-widest text-zinc-500 uppercase dark:text-zinc-500"

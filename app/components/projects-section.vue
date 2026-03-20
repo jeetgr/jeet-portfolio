@@ -8,7 +8,7 @@
   <section id="projects" class="section-divider py-24">
     <div class="mx-auto max-w-5xl px-6">
       <!-- Section header -->
-      <div class="mb-16">
+      <div v-motion-fade-up :duration="600" class="mb-16">
         <span class="text-brand text-sm font-medium tracking-widest uppercase"> Work </span>
         <h2 class="mt-2 text-3xl font-bold text-zinc-900 sm:text-4xl dark:text-white">
           Featured Projects
@@ -21,11 +21,19 @@
 
       <!-- Projects grid -->
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <ProjectCard v-for="project in featured" :key="project.title" :project="project" />
+        <div
+          v-for="(project, index) in featured"
+          :key="project.title"
+          v-motion-fade-up
+          :duration="600"
+          :delay="index * 100"
+        >
+          <ProjectCard :project="project" />
+        </div>
       </div>
 
       <!-- GitHub CTA -->
-      <div class="mt-12 text-center">
+      <div v-motion-fade-up :duration="600" :delay="300" class="mt-12 text-center">
         <a
           href="https://github.com/jeetgr"
           target="_blank"

@@ -36,7 +36,7 @@
 
       <div class="grid grid-cols-1 gap-16 lg:grid-cols-2">
         <!-- Left — contact info -->
-        <div class="space-y-8">
+        <div v-motion-fade-left :duration="600" class="space-y-8">
           <p class="leading-relaxed text-zinc-600 dark:text-zinc-400">
             I'm currently open to full-time roles and freelance projects. Whether it's a quick
             question or a big idea — drop me a message.
@@ -61,7 +61,7 @@
         </div>
 
         <!-- Right — form -->
-        <div class="space-y-4">
+        <div v-motion-fade-right :duration="600" class="space-y-4">
           <!-- Success state -->
           <Transition
             enter-active-class="transition duration-300 ease-out"
