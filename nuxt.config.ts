@@ -54,19 +54,19 @@ export default defineNuxtConfig({
         directives: {
           'fade-up': {
             initial: { opacity: 0, y: 60 },
-            visible: { opacity: 1, y: 0 },
+            visibleOnce: { opacity: 1, y: 0 },
           },
           'fade-in': {
             initial: { opacity: 0 },
-            visible: { opacity: 1 },
+            visibleOnce: { opacity: 1 },
           },
           'fade-left': {
             initial: { opacity: 0, x: -40 },
-            visible: { opacity: 1, x: 0 },
+            visibleOnce: { opacity: 1, x: 0 },
           },
           'fade-right': {
             initial: { opacity: 0, x: 40 },
-            visible: { opacity: 1, x: 0 },
+            visibleOnce: { opacity: 1, x: 0 },
           },
         },
       },
