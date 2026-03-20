@@ -6,7 +6,31 @@ export default defineNuxtConfig({
   future: {
     compatibilityVersion: 4,
   },
-  modules: ['@nuxt/fonts', '@nuxtjs/color-mode', '@vueuse/motion/nuxt'],
+
+  modules: ['@nuxt/fonts', '@nuxtjs/color-mode', '@vueuse/motion/nuxt', '@nuxtjs/sitemap'],
+
+  // Fonts
+  fonts: {
+    families: [
+      { name: 'Onest', provider: 'google', weights: [400, 500, 600, 700] },
+      {
+        name: 'DM Sans',
+        provider: 'google',
+        weights: [400, 500, 600],
+        styles: ['normal', 'italic'],
+      },
+      { name: 'Geist Mono', provider: 'google', weights: [400, 500] },
+    ],
+  },
+
+  // Color mode
+  colorMode: {
+    classSuffix: '',
+    preference: 'system',
+    fallback: 'dark',
+  },
+
+  // Motion directives
   runtimeConfig: {
     public: {
       motion: {
@@ -14,56 +38,45 @@ export default defineNuxtConfig({
           'fade-up': {
             initial: { opacity: 0, y: 60 },
             visible: { opacity: 1, y: 0 },
-            transition: { duration: 600, ease: 'easeOut' },
           },
           'fade-in': {
             initial: { opacity: 0 },
             visible: { opacity: 1 },
-            transition: { duration: 500, ease: 'easeOut' },
           },
           'fade-left': {
             initial: { opacity: 0, x: -40 },
             visible: { opacity: 1, x: 0 },
-            transition: { duration: 600, ease: 'easeOut' },
           },
           'fade-right': {
             initial: { opacity: 0, x: 40 },
             visible: { opacity: 1, x: 0 },
-            transition: { duration: 600, ease: 'easeOut' },
           },
         },
       },
     },
   },
-  colorMode: {
-    classSuffix: '', // makes it .dark not .dark-mode
-    preference: 'system', // respects OS preference by default
-    fallback: 'dark', // fallback if system preference unknown
+
+  // Sitemap
+  site: {
+    url: 'https://jeetgangwar.com',
+    name: 'Jeet Gangwar',
   },
-  fonts: {
-    families: [
-      {
-        name: 'Onest',
-        provider: 'google',
-        weights: [400, 500, 600, 700],
-        styles: ['normal'],
-      },
-      {
-        name: 'DM Sans',
-        provider: 'google',
-        weights: [400, 500, 600],
-        styles: ['normal', 'italic'],
-      },
-      {
-        name: 'Geist Mono',
-        provider: 'google',
-        weights: [400, 500],
-        styles: ['normal'],
-      },
-    ],
-  },
+
+  // CSS
   css: ['./app/assets/css/main.css'],
+
+  // Vite
   vite: {
     plugins: [tailwindcss()],
+  },
+
+  // Performance
+  nitro: {
+    compressPublicAssets: true,
+  },
+
+  experimental: {
+    viewTransition: true, // native browser page transitions
+    headNext: true, // faster head management
   },
 })
