@@ -11,5 +11,5 @@ export default defineConfig({
   vueIndentScriptAndStyle: true,
   sortPackageJson: true,
   sortTailwindcss: {},
-  ignorePatterns: ['node_modules', '.nuxt', '.output', 'dist'],
+  ignorePatterns: ['node_modules', '.nuxt', '.output', 'dist', '.vscode', '**/db/migrations/**'],
 })

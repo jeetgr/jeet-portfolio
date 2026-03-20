@@ -6,6 +6,7 @@ import { ORPCContext } from '~~/server/orpc'
 const handler = new RPCHandler(appRouter, {
   interceptors: [
     onError((error) => {
+      // oxlint-disable-next-line no-console
       console.error('[oRPC error]', error)
     }),
   ],
