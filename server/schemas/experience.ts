@@ -5,7 +5,7 @@ export const ExperienceSchema = v.object({
   company: v.pipe(v.string(), v.nonEmpty('Company is required')),
   location: v.pipe(v.string(), v.nonEmpty('Location is required')),
   startDate: v.pipe(v.string(), v.nonEmpty('Start date is required')),
-  endDate: v.optional(v.string()),
+  endDate: v.nullable(v.string()),
   order: v.number(),
 })
 

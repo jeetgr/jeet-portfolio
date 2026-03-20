@@ -1,7 +1,7 @@
 import { authClient } from '~/lib/auth-client'
 
 export default defineNuxtRouteMiddleware(async (to) => {
-  if (!to.path.startsWith('/admin')) return
+  if (!to.path.startsWith('/admin') || to.path === '/admin/login') return
 
   const { data: session } = await authClient.useSession(useFetch)
 

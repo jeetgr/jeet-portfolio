@@ -5,8 +5,8 @@ export const ProjectSchema = v.object({
   description: v.pipe(v.string(), v.nonEmpty('Description is required'), v.maxLength(200)),
   longDescription: v.pipe(v.string(), v.nonEmpty('Long description is required')),
   tags: v.array(v.string()),
-  github: v.optional(v.pipe(v.string(), v.url('Must be a valid URL'))),
-  live: v.optional(v.pipe(v.string(), v.url('Must be a valid URL'))),
+  github: v.nullable(v.pipe(v.string(), v.url('Must be a valid URL'))),
+  live: v.nullable(v.pipe(v.string(), v.url('Must be a valid URL'))),
   featured: v.boolean(),
   order: v.number(),
 })
