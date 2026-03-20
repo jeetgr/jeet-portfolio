@@ -21,7 +21,7 @@
       <!-- Logo / Name -->
       <NuxtLink
         to="/"
-        class="font-heading hover:text-brand dark:hover:text-brand text-lg font-semibold text-zinc-900 transition-colors dark:text-white"
+        class="hover:text-brand dark:hover:text-brand font-mono text-lg font-semibold text-zinc-900 transition-colors dark:text-white"
       >
         @jeetgr
       </NuxtLink>
