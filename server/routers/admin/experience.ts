@@ -1,5 +1,4 @@
 import { adminProcedure } from '~~/server/orpc'
-import { db } from '~~/server/utils/db'
 import { experience as experienceSchema } from '~~/server/db/schema'
 import {
   DeleteExperienceSchema,
@@ -8,6 +7,7 @@ import {
 } from '~~/server/schemas/experience'
 import { eq } from 'drizzle-orm'
 import { ORPCError } from '@orpc/client'
+import { db } from '#server/utils/db'
 
 export const adminExperienceRouter = {
   list: adminProcedure.handler(async () =>

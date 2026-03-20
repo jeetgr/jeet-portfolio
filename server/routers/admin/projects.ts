@@ -3,6 +3,7 @@ import { asc, eq } from 'drizzle-orm'
 import { projects } from '~~/server/db/schema'
 import { adminProcedure } from '~~/server/orpc'
 import { ProjectSchema, UpdateProjectSchema, DeleteProjectSchema } from '~~/server/schemas/project'
+import { db } from '#server/utils/db'
 
 export const adminProjectsRouter = {
   list: adminProcedure.handler(async () => db.select().from(projects).orderBy(asc(projects.order))),

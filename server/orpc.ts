@@ -1,5 +1,7 @@
 import { ORPCError, os } from '@orpc/server'
 import type { H3Event } from 'h3'
+import { auth } from '#server/utils/auth'
+import { toWebRequest } from 'h3'
 
 export interface ORPCContext {
   event: H3Event

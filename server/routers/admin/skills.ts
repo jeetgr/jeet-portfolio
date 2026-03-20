@@ -1,9 +1,9 @@
 import { adminProcedure } from '~~/server/orpc'
-import { db } from '~~/server/utils/db'
 import { skills } from '~~/server/db/schema'
 import { DeleteSkillSchema, SkillSchema, UpdateSkillSchema } from '~~/server/schemas/skill'
 import { eq } from 'drizzle-orm'
 import { ORPCError } from '@orpc/client'
+import { db } from '#server/utils/db'
 
 export const adminSkillsRouter = {
   list: adminProcedure.handler(async () =>
